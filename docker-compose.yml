@@ -1,0 +1,19 @@
+services:
+  telegram-bot:
+    build: .
+    container_name: whisper-telegram-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Кеш моделей HuggingFace (щоб не завантажувати при кожному перезапуску)
+      - whisper-cache:/root/.cache/huggingface
+      # Тимчасова папка для завантажених файлів
+      - ./downloads:/app/downloads
+    environment:
+      - PYTHONUNBUFFERED=1
+
+volumes:
+  whisper-cache:
+    driver: local
+
