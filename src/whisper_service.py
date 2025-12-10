@@ -1,4 +1,3 @@
-"""Сервіс для транскрипції аудіо та відео за допомогою Faster Whisper."""
 from faster_whisper import WhisperModel
 import asyncio
 import re
@@ -13,16 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 class WhisperService:
-    """Клас для роботи з Faster Whisper моделлю."""
-    
     def __init__(self, model_size: str = None, compute_type: str = None):
-        """
-        Ініціалізація сервісу Whisper.
-        
-        Args:
-            model_size: Розмір моделі Whisper (наприклад, Systran/faster-distil-whisper-large-v3)
-            compute_type: Тип обчислень (int8 для CPU, float16 для GPU)
-        """
         self.model_size = model_size or WHISPER_MODEL_SIZE
         self.compute_type = compute_type or COMPUTE_TYPE
         self.model = None
@@ -32,7 +22,6 @@ class WhisperService:
         self._async_lock = asyncio.Lock()
     
     async def _ensure_model_loaded(self):
-        """Перевірка та завантаження моделі при потребі (lazy loading)."""
         if self.model is not None:
             return
         
@@ -65,7 +54,6 @@ class WhisperService:
                     self._loading = False
     
     def _load_model_sync(self):
-        """Завантаження моделі Faster Whisper (синхронно, в окремому потоці)."""
         try:
             self.model = WhisperModel(
                 self.model_size,
@@ -79,16 +67,6 @@ class WhisperService:
             raise
     
     async def transcribe(self, audio_path: str) -> dict:
-        """
-        Транскрипція аудіо файлу.
-        
-        Args:
-            audio_path: Шлях до аудіо файлу
-            
-        Returns:
-            Словник з текстом транскрипції та інформацією про мову
-            {"text": str, "language": str}
-        """
         await self._ensure_model_loaded()
         
         if not self.model:
@@ -113,15 +91,6 @@ class WhisperService:
             raise
     
     def _post_process_text(self, text: str) -> str:
-        """
-        Пост-обробка тексту для покращення якості.
-        
-        Args:
-            text: Вихідний текст
-            
-        Returns:
-            Оброблений текст
-        """
         if not text:
             return text
         
@@ -143,16 +112,6 @@ class WhisperService:
         return text
     
     def _transcribe_sync(self, audio_path: str) -> dict:
-        """
-        Синхронна транскрипція (виконується в окремому потоці).
-        
-        Args:
-            audio_path: Шлях до аудіо файлу
-            
-        Returns:
-            Словник з текстом транскрипції та інформацією про мову
-            {"text": str, "language": str}
-        """
         try:
             logger.info(f"Початок транскрипції файлу: {audio_path}")
             

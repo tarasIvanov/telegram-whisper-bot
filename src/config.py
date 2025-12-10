@@ -10,8 +10,8 @@ BOT_TOKEN = os.getenv("BOT_TOKEN")
 if not BOT_TOKEN:
     raise ValueError("BOT_TOKEN не встановлено в .env файлі!")
 
-# Whisper Model Size (large-v3)
-WHISPER_MODEL_SIZE = os.getenv("WHISPER_MODEL_SIZE", "large-v3")
+# Whisper Model Size (deepdml/faster-whisper-large-v3-turbo-ct2)
+WHISPER_MODEL_SIZE = os.getenv("WHISPER_MODEL_SIZE", "deepdml/faster-whisper-large-v3-turbo-ct2")
 
 # Compute type for faster-whisper (int8 for CPU, float16 for GPU)
 COMPUTE_TYPE = os.getenv("COMPUTE_TYPE", "int8")

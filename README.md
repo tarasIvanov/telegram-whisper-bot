@@ -9,7 +9,6 @@ Telegram-бот для автоматичної транскрипції ауд�
 Створіть файл `.env` в кореневій директорії проєкту на основі `.env.example`:
 
 ```bash
-# Скопіюйте приклад конфігурації
 cp .env.example .env
 ```
 
@@ -17,7 +16,7 @@ cp .env.example .env
 
 ```env
 BOT_TOKEN=your_bot_token_here
-MODEL_SIZE=Systran/faster-distil-whisper-large-v3
+MODEL_SIZE=deepdml/faster-whisper-large-v3-turbo-ct2
 COMPUTE_TYPE=int8
 ```
 
@@ -92,16 +91,6 @@ docker-compose down
   - Використовується швидка та якісна модель `faster-distil-whisper-large-v3`
   - Можна вказати іншу модель з HuggingFace
 - `COMPUTE_TYPE` - Тип обчислень (`int8` для CPU, `float16` для GPU)
-
-### Моделі Whisper
-
-| Модель | Параметри | Швидкість | Якість |
-|--------|-----------|-----------|--------|
-| `tiny` | 39M | ⚡⚡⚡ | ⭐ |
-| `base` | 74M | ⚡⚡ | ⭐⭐ |
-| `small` | 244M | ⚡ | ⭐⭐⭐ |
-| `medium` | 769M | 🐌 | ⭐⭐⭐⭐ |
-| `large` | 1550M | 🐌🐌 | ⭐⭐⭐⭐⭐ |
 
 ## 🎯 Функціонал
 

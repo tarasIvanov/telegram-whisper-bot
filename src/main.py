@@ -9,7 +9,6 @@ from aiogram.enums import ParseMode
 from config import BOT_TOKEN
 from handlers import router
 
-# Налаштування логування
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
@@ -22,22 +21,17 @@ logger = logging.getLogger(__name__)
 
 
 async def main():
-    """Головна функція для запуску бота."""
-    # Ініціалізація бота
     bot = Bot(
         token=BOT_TOKEN,
         default=DefaultBotProperties(parse_mode=ParseMode.HTML)
     )
     
-    # Ініціалізація диспетчера
     dp = Dispatcher()
     
-    # Реєстрація роутера з обробниками
     dp.include_router(router)
     
     logger.info("Бот запущено!")
     
-    # Запуск polling
     try:
         await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
     except Exception as e:

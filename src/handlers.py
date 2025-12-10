@@ -1,4 +1,3 @@
-"""Обробники команд та медіа для Telegram бота."""
 import os
 import logging
 from aiogram import Router, F
@@ -10,16 +9,13 @@ from whisper_service import WhisperService
 
 logger = logging.getLogger(__name__)
 
-# Створення роутера для обробників
 router = Router()
 
-# Ініціалізація Whisper сервісу
 whisper_service = WhisperService()
 
 
 @router.message(Command("start"))
 async def cmd_start(message: Message):
-    """Обробник команди /start."""
     welcome_text = (
         "👋 Вітаю! Я бот для транскрипції аудіо та відео.\n\n"
         "📝 Просто надішліть мені:\n"
@@ -33,7 +29,6 @@ async def cmd_start(message: Message):
 
 @router.message(Command("help"))
 async def cmd_help(message: Message):
-    """Обробник команди /help."""
     help_text = (
         "📖 Довідка:\n\n"
         "Надішліть мені будь-який аудіо або відео файл, і я перетворю його в текст.\n\n"
@@ -50,7 +45,6 @@ async def cmd_help(message: Message):
 
 
 def get_language_name(lang_code: str) -> str:
-    """Отримати назву мови за кодом."""
     language_names = {
         "uk": "🇺🇦 Українська",
         "en": "🇬🇧 Англійська",
@@ -67,7 +61,6 @@ def get_language_name(lang_code: str) -> str:
 
 
 async def safe_delete_message(message_to_delete):
-    """Безпечно видалити повідомлення, ігноруючи помилки."""
     if message_to_delete:
         try:
             await message_to_delete.delete()
@@ -76,7 +69,6 @@ async def safe_delete_message(message_to_delete):
 
 
 def safe_remove_file(file_path: str) -> None:
-    """Безпечно видалити файл, ігноруючи помилки."""
     try:
         os.remove(file_path)
         logger.info(f"Файл видалено: {file_path}")
@@ -85,18 +77,6 @@ def safe_remove_file(file_path: str) -> None:
 
 
 async def download_media_file(bot, file_id: str, file_name: str, media_type: str) -> str:
-    """
-    Завантажити медіа файл з Telegram.
-    
-    Args:
-        bot: Об'єкт бота
-        file_id: ID файлу в Telegram
-        file_name: Ім'я файлу для збереження
-        media_type: Тип медіа (для логування)
-        
-    Returns:
-        Шлях до завантаженого файлу
-    """
     file_info = await bot.get_file(file_id)
     file_path = os.path.join(DOWNLOADS_DIR, file_name)
     await bot.download_file(file_info.file_path, file_path)
@@ -105,14 +85,6 @@ async def download_media_file(bot, file_id: str, file_name: str, media_type: str
 
 
 async def _send_transcription_result(message: Message, transcription: str, detected_language: str):
-    """
-    Відправити результат транскрипції користувачу.
-    
-    Args:
-        message: Об'єкт повідомлення
-        transcription: Текст транскрипції
-        detected_language: Код виявленої мови
-    """
     if not transcription:
         await message.answer(
             "❌ Не вдалося отримати транскрипцію.\n\n"
@@ -143,14 +115,6 @@ async def _send_transcription_result(message: Message, transcription: str, detec
 
 
 async def process_media_file(message: Message, file_path: str, file_id: str):
-    """
-    Загальна функція для обробки медіа файлів.
-    
-    Args:
-        message: Об'єкт повідомлення
-        file_path: Шлях до завантаженого файлу
-        file_id: ID файлу в Telegram
-    """
     status_msg = None
     
     try:
@@ -180,7 +144,6 @@ async def process_media_file(message: Message, file_path: str, file_id: str):
 
 @router.message(F.voice)
 async def handle_voice(message: Message):
-    """Обробник голосових повідомлень."""
     try:
         file_id = message.voice.file_id
         file_path = await download_media_file(
@@ -194,7 +157,6 @@ async def handle_voice(message: Message):
 
 @router.message(F.audio)
 async def handle_audio(message: Message):
-    """Обробник аудіо файлів."""
     try:
         file_id = message.audio.file_id
         file_name = message.audio.file_name or f"{file_id}.mp3"
@@ -209,7 +171,6 @@ async def handle_audio(message: Message):
 
 @router.message(F.video)
 async def handle_video(message: Message):
-    """Обробник відео файлів."""
     try:
         file_id = message.video.file_id
         file_name = message.video.file_name or f"{file_id}.mp4"
@@ -224,7 +185,6 @@ async def handle_video(message: Message):
 
 @router.message(F.video_note)
 async def handle_video_note(message: Message):
-    """Обробник відео-кружечків."""
     try:
         file_id = message.video_note.file_id
         file_path = await download_media_file(
@@ -238,7 +198,6 @@ async def handle_video_note(message: Message):
 
 @router.message()
 async def handle_other(message: Message):
-    """Обробник інших типів повідомлень."""
     await message.answer(
         "❓ Я не розумію це повідомлення.\n\n"
         "Будь ласка, надішліть мені:\n"
