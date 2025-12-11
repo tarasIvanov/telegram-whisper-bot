@@ -16,7 +16,7 @@ cp .env.example .env
 
 ```env
 BOT_TOKEN=your_bot_token_here
-MODEL_SIZE=deepdml/faster-whisper-large-v3-turbo-ct2
+WHISPER_MODEL_SIZE=deepdml/faster-whisper-large-v3-turbo-ct2
 COMPUTE_TYPE=int8
 ```
 
